@@ -7,14 +7,12 @@ import {
   Mesh,
   MeshPhysicalMaterial,
   PerspectiveCamera,
-  PMREMGenerator,
   Scene,
   WebGLRenderer,
 } from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import business from '../config/business'
 import { LOGO_C, LOGO_W, STEM, logoBWithStem } from '../components/ui/logoParts'
+import { lightStudio, svgShapes } from './sceneKit'
 
 /**
  * The emblem in 3D, hung from the top of the box: a pendulum (swing) on a ribbon that twists (turn).
@@ -43,12 +41,7 @@ export function mountLogo(box: HTMLElement, svg: SVGSVGElement, { onReady, onLos
   box.append(canvas)
 
   const scene = new Scene()
-  const pmrem = new PMREMGenerator(renderer)
-  const room = new RoomEnvironment()
-  scene.environment = pmrem.fromScene(room, 0.04).texture
-  scene.environmentIntensity = 0.55
-  room.dispose()
-  pmrem.dispose()
+  lightStudio(renderer, scene, 0.55)
   scene.add(new AmbientLight(0xffffff, 0.55))
   const key = new DirectionalLight(0xfff0d8, 1.75)
   key.position.set(-300, 420, 900)
@@ -58,15 +51,13 @@ export function mountLogo(box: HTMLElement, svg: SVGSVGElement, { onReady, onLos
   const face = new MeshPhysicalMaterial({ color: new Color(business.theme.primary), metalness: 0.25, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.25 })
   const edge = new MeshPhysicalMaterial({ color: new Color(business.theme.rose), metalness: 0.6, roughness: 0.34 })
 
-  const paths = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${logoBWithStem(UP)}"/><path d="${LOGO_C}"/></svg>`).paths
   const emblem = new Group()
-  for (const path of paths)
-    for (const shape of path.toShapes()) {
-      const geometry = new ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: true, bevelSize: BEVEL, bevelOffset: -BEVEL, bevelThickness: BEVEL, bevelSegments: 3, curveSegments: 40 })
-      // Centre on the ribbon axis and on the thickness.
-      geometry.translate(-AXIS, 0, -DEPTH / 2)
-      emblem.add(new Mesh(geometry, [face, edge]))
-    }
+  for (const shape of svgShapes(logoBWithStem(UP), LOGO_C)) {
+    const geometry = new ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: true, bevelSize: BEVEL, bevelOffset: -BEVEL, bevelThickness: BEVEL, bevelSegments: 3, curveSegments: 40 })
+    // Centre on the ribbon axis and on the thickness.
+    geometry.translate(-AXIS, 0, -DEPTH / 2)
+    emblem.add(new Mesh(geometry, [face, edge]))
+  }
   // SVG y goes down: turn by 180° around x rather than mirror, to keep the faces outwards.
   emblem.rotation.x = Math.PI
   const twist = new Group()

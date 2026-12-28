@@ -1,0 +1,58 @@
+/* The scroll film (CinemaSection.tsx). --text and --cue are written by lib/cinemaScene.ts. */
+.cine {
+  position: relative;
+  height: 380lvh;
+  background: linear-gradient(var(--color-cream), #1e2028 60lvh);
+}
+.cine-stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+.cine-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cine-text {
+  position: absolute;
+  inset: auto 0 calc(100lvh - 100svh + 36px);
+  z-index: 1;
+  opacity: var(--text, 1);
+}
+.cine-text li {
+  color: #8b8d99;
+  transition: color 0.5s, transform 0.5s var(--ease-soft);
+}
+.cine-text li[data-on] {
+  color: var(--color-berry);
+  transform: translateX(6px);
+}
+.cine-cue {
+  position: absolute;
+  inset: 0 0 calc(100lvh - 100svh);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(3.4rem, 18vw, 9rem);
+  font-weight: 600;
+  color: var(--color-on-primary);
+  opacity: var(--cue, 0);
+  pointer-events: none;
+}
+
+/* Still version: no film, just the words. */
+.cine[data-still] { height: auto; }
+.cine[data-still] .cine-stage { position: static; height: auto; }
+.cine[data-still] .cine-text { position: static; padding-block: 48px 0; opacity: 1; }
+.cine[data-still] li { color: var(--color-plum); }
+.cine[data-still] :is(.cine-cue, canvas) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cine { height: auto; }
+  .cine-stage { position: static; height: auto; }
+  .cine-text { position: static; padding-block: 48px 0; }
+  .cine-text li { color: var(--color-plum); }
+  .cine-cue { display: none; }
+}

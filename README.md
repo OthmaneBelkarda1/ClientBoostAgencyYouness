@@ -29,6 +29,8 @@ Toutes les données client sont dans `src/config/business.ts` (schéma document�
 ## Animations
 
 - `HangingLogo.tsx` : le fil tombe et dessine le logo (SVG + CSS), puis `lib/logoScene.ts` le remplace par sa version 3D, suspendue, à faire tourner au doigt. En pause hors écran. Sans WebGL ou avec « réduire les animations », le SVG reste affiché.
+- `CinemaSection.tsx` et `lib/cinemaScene.ts` : au défilement, une caméra de cinéma 3D s'assemble, ouvre son diaphragme, et la page traverse l'objectif. Modélisée en code (3 ko), préparée au premier défilement, en pause hors écran.
+- `lib/sceneKit.ts` : lumière et formes communes aux deux scènes 3D.
 - `BriefSection.tsx` : le clap se remplit selon les choix, et devient le message WhatsApp.
 - `LocationSection.tsx` : bande dorée de la carte imprimée, plan suspendu au même fil.
 

@@ -168,6 +168,8 @@ export interface BusinessConfig {
   profile: ProfileConfig
   contact: ContactConfig
   theme: BrandTheme
+  /** Scroll film: a camera builds itself while the lines light up, then the page dives into its lens. */
+  cinema: { title: string; lines: string[]; cue: string }
   brief: BriefConfig
   /** Optional photo of the office (4:3 works best), shown in the location section. */
   office?: { src: string; alt: string; width: number; height: number }

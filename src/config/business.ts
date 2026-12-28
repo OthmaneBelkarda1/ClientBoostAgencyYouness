@@ -71,6 +71,13 @@ export const business: BusinessConfig = {
     scheme: 'dark',
   },
 
+  cinema: {
+    title: 'De l’idée à l’écran.',
+    // Services communiqués par le client.
+    lines: ['Shooting photo & vidéo', 'Filmmaking', 'Production publicitaire', 'Création de contenu'],
+    cue: 'Moteur…',
+  },
+
   brief: {
     title: 'Votre projet ? Action !',
     subtitle: 'Remplissez le clap, il devient votre message WhatsApp.',

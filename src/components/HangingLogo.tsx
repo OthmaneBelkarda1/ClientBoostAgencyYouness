@@ -22,8 +22,10 @@ export default function HangingLogo() {
     let stop: (() => void) | undefined
     let cancelled = false
     const drawn = Promise.all(svg.current?.getAnimations({ subtree: true }).map((a) => a.finished) ?? [])
-    Promise.all([import('../lib/logoScene'), drawn])
-      .then(([mod]) => {
+    // three.js (the heaviest file) waits for the text, the fonts and the drawing.
+    drawn
+      .then(() => import('../lib/logoScene'))
+      .then((mod) => {
         if (cancelled || !box.current || !svg.current) return
         stop = mod.mountLogo(box.current, svg.current, { onReady: () => setLive(true), onLost: () => setLive(false), onTouch: () => setTouched(true) })
       })

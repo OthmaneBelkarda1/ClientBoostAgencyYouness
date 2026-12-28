@@ -35,7 +35,7 @@ export default function StickyContact() {
   }, [])
 
   useEffect(() => {
-    const ids = ['contact-actions', 'brief', 'adresse']
+    const ids = ['contact-actions', 'cinema', 'brief', 'adresse']
     const state = new Map<string, boolean>()
     let heroPassed = false
     const io = new IntersectionObserver(
